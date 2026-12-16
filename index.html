@@ -656,6 +656,133 @@
   /* 全体タイマーなし: 土台が小さくなった分、「次のセット」とセットタイマーの数字を上へ(ボタンの位置はそのまま) */
   #stage:not(.c-setting):has(#game-clock-display.set-count) #set-time-display{transform:translateY(-56px);}
   #stage:not(.c-setting):has(#game-clock-display.set-count) #set-label{transform:translateX(-50%) translateY(-56px);}
+
+  /* ===== v4.14: 別の端末から操作(iPad連携) ===== */
+  .remote-entry{display:flex;align-items:center;gap:18px;width:100%;margin-top:18px;padding:18px 24px;text-align:left;
+    background:transparent;border:1px dashed #3A5A80;border-radius:var(--radius);color:var(--ink);cursor:pointer;font:inherit;}
+  .remote-entry:hover{border-color:var(--gold);}
+  .remote-entry .re-ic{font-size:34px;}
+  .remote-entry .re-tx{display:flex;flex-direction:column;gap:4px;flex:1;}
+  .remote-entry b{font-size:20px;} .remote-entry small{font-size:14px;color:#9FB0C8;}
+  .remote-entry .re-go{font-size:22px;color:var(--gold);}
+
+  /* PC側: 接続中の表示(左上) */
+  .rc-chip{display:none;margin-left:12px;align-items:center;gap:8px;font:inherit;font-size:18px;font-weight:800;padding:6px 14px;border-radius:999px;
+    background:transparent;border:2px solid #2FA35B;color:#7FE0A0;cursor:pointer;white-space:nowrap;}
+  .rc-chip i{width:10px;height:10px;border-radius:50%;background:#2FA35B;display:inline-block;}
+  .rc-chip.wait{border-color:#E2A23B;color:#F2C46B;} .rc-chip.wait i{background:#E2A23B;}
+  .rc-chip.show{display:inline-flex;}
+
+  /* PC側: 接続用の画面 */
+  #rc-overlay .overlay-card{max-width:1100px;width:100%;padding:36px 44px;}
+  .rc-host{display:flex;gap:40px;align-items:flex-start;}
+  #rc-qr{background:#fff;padding:14px;border-radius:14px;line-height:0;min-width:328px;min-height:328px;display:flex;align-items:center;justify-content:center;}
+  #rc-qr img,#rc-qr canvas{width:300px;height:300px;}
+  .rc-host-main{flex:1;min-width:0;}
+  .rc-host-main h2{margin:0 0 6px;font-size:32px;}
+  .rc-host-main p{margin:4px 0;color:#9FB0C8;font-size:19px;line-height:1.6;}
+  .rc-code{font-size:110px;font-weight:900;color:var(--gold);letter-spacing:.12em;line-height:1.1;font-variant-numeric:tabular-nums;}
+  .rc-msg{font-size:20px;margin:10px 0;color:#F2C46B;}
+  .rc-msg.err{color:#FF8A80;}
+  .rc-list{display:flex;flex-direction:column;gap:10px;margin-top:14px;}
+  .rc-dev{display:flex;align-items:center;gap:12px;background:#0E1A2C;border:1px solid #2A3B5A;border-radius:12px;padding:12px 16px;font-size:19px;}
+  .rc-dev.ask{border-color:var(--gold);}
+  .rc-dev .nm{flex:1;}
+  .rc-dev .dot{width:12px;height:12px;border-radius:50%;background:#666;display:inline-block;}
+  .rc-dev .dot.on{background:#2FA35B;}
+  .rc-dev button{font:inherit;font-size:17px;font-weight:800;padding:8px 18px;border-radius:10px;border:2px solid #2A3B5A;background:#16233A;color:var(--ink);cursor:pointer;}
+  .rc-dev button.ok{background:#2FA35B;border-color:#2FA35B;}
+  #rc-overlay .overlay-actions{margin-top:22px;}
+  #rc-overlay .ctrl-btn{font-size:21px;padding:14px 30px;border-radius:12px;}
+  .rc-dev .nm{text-align:left;}
+
+  /* ===== 操作する側の画面 ===== */
+  #rc-screen{background:#0D1726;color:var(--ink);}
+  .rr{flex:1;display:flex;flex-direction:column;padding:14px;gap:12px;min-height:100dvh;
+    font-family:"Inter","Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;}
+  :where(#rc-screen button){font:inherit;color:var(--ink);background:#16233A;border:2px solid #2A3B5A;border-radius:14px;cursor:pointer;touch-action:manipulation;}
+  :where(#rc-screen button):active:not([disabled]){transform:scale(.97);}
+  :where(#rc-screen button[disabled]){opacity:.28;cursor:default;}
+  .rr-join{margin:auto;width:min(460px,100%);display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center;}
+  .rr-join h2{margin:0;font-size:30px;}
+  .rr-join p{margin:0;color:#9FB0C8;font-size:17px;line-height:1.6;}
+  .rr-join input{width:100%;font-size:60px;text-align:center;letter-spacing:.3em;padding:12px;border-radius:16px;border:2px solid #2A3B5A;
+    background:#16233A;color:var(--gold);font-weight:900;font-family:inherit;}
+  .rr-join .go{width:100%;padding:18px;font-size:24px;font-weight:900;background:var(--gold);border-color:var(--gold);color:#1A1A1A;}
+  .rr-join .big{font-size:56px;font-weight:900;color:var(--gold);letter-spacing:.2em;}
+  .rr-err{color:#FF8A80;min-height:1.4em;}
+  .rr-wait{display:flex;align-items:center;gap:10px;font-size:20px;}
+  .rr-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2FA35B;flex:none;}
+  .rr-dot.off{background:#D9483B;} .rr-dot.amber{background:#E2A23B;}
+  .rr-top{display:flex;align-items:center;gap:12px;font-size:14px;color:#9FB0C8;flex-wrap:wrap;}
+  .rr-top b{color:var(--gold);font-size:18px;letter-spacing:.1em;}
+  .rr-top .grow{flex:1;}
+  .rr-top button{padding:6px 12px;font-size:14px;}
+  .rr-top .menu{font-size:20px;padding:4px 14px;}
+  .rr-banner{background:#5A1E1A;border:1px solid #D9483B;color:#FFD0CA;border-radius:12px;padding:10px 14px;font-size:15px;text-align:center;display:none;}
+  .rr-banner.show{display:block;}
+  .rr-body{flex:1;display:flex;flex-direction:column;gap:12px;min-height:0;}
+  .rr-col{display:flex;flex-direction:column;gap:12px;}
+  .rr-colR{flex:1;}
+  .rr-mirror{background:#16233A;border:2px solid #2A3B5A;border-radius:18px;padding:12px 14px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;}
+  .rr-team{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;}
+  .rr-team .nm{font-size:16px;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .rr-team .sc{font-size:60px;font-weight:900;line-height:1;color:#fff;-webkit-text-stroke:2px var(--gold);font-variant-numeric:tabular-nums;}
+  .rr-team .bar{width:70%;height:4px;border-radius:2px;margin-top:4px;}
+  .rr-mid{display:flex;flex-direction:column;align-items:center;gap:4px;}
+  .rr-g{border:2px solid var(--gold);border-radius:999px;padding:2px 18px;font-size:26px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .rr-g.small{font-size:16px;padding:4px 14px;}
+  .rr-lab{font-size:14px;font-weight:800;color:var(--gold);letter-spacing:.08em;text-align:center;}
+  .rr-lab.red{color:#FF6B5E;}
+  .rr-t{font-size:80px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .rr-t .dec{font-size:.5em;}
+  .rr-t.red{color:#FF5A4E;}
+  .rr-st{font-size:14px;font-weight:800;letter-spacing:.15em;color:#E2A23B;min-height:1.2em;}
+  .rr-main{padding:30px 8px;font-size:32px;font-weight:900;border-radius:18px !important;}
+  .rr-main.gold{background:var(--gold) !important;border-color:var(--gold) !important;color:#1A1A1A !important;}
+  .rr-main.green{background:#2FA35B !important;border-color:#2FA35B !important;}
+  .rr-main.amber{background:#E2A23B !important;border-color:#E2A23B !important;color:#1A1A1A !important;}
+  .rr-gpause{padding:12px;font-size:17px;font-weight:800;color:#F2C46B !important;border-color:#8A6A2A !important;}
+  .rr-sec{font-size:12px;color:#9FB0C8;letter-spacing:.1em;margin:2px 0 -4px;}
+  .rr-judge{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;grid-template-rows:1fr auto;}
+  .rr-jt{display:flex;flex-direction:column;gap:8px;}
+  .rr-jt .win{flex:1;min-height:110px;font-size:28px;font-weight:900;word-break:break-all;padding:8px;}
+  .rr-jt .perfect{padding:10px 6px;font-size:16px;font-weight:800;color:var(--gold) !important;border-color:var(--gold) !important;}
+  .rr-draw{grid-column:1/-1;padding:14px;font-size:20px;font-weight:800;}
+  .rr-adj{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;}
+  .rr-adj span{font-size:14px;color:#9FB0C8;padding-right:4px;}
+  .rr-adj button{padding:12px 4px;font-size:17px;font-weight:700;}
+  .rr-arrows{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .rr-arrows button{padding:14px 4px;font-size:18px;font-weight:800;color:var(--gold) !important;}
+  .rr-sub2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .rr-sub2 button{padding:12px;font-size:16px;font-weight:700;}
+  .rr-sub2 .endhalf{color:#FF9A8F !important;border-color:#8B2020 !important;}
+  .rr-idle{margin:auto;text-align:center;color:#9FB0C8;font-size:20px;line-height:1.7;}
+  .rr-sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;z-index:50;}
+  .rr-sheet.show{display:flex;}
+  .rr-sheet .box{width:100%;max-height:85dvh;overflow:auto;background:#16233A;border-top:3px solid var(--gold);border-radius:20px 20px 0 0;padding:18px;display:flex;flex-direction:column;gap:10px;}
+  .rr-sheet h3{margin:0 0 4px;font-size:18px;}
+  .rr-sheet .box > button{padding:16px;font-size:18px;text-align:left;}
+  .rr-sheet .danger{color:#FF8A80 !important;}
+  .rr-hist{display:flex;flex-direction:column;gap:8px;}
+  .rr-hist div{display:flex;align-items:center;gap:10px;background:#0E1A2C;border-radius:10px;padding:8px 12px;font-size:16px;}
+  .rr-hist span{flex:1;} .rr-hist em{font-style:normal;color:#9FB0C8;font-size:14px;}
+  .rr-hist select{font:inherit;font-size:16px;padding:6px;border-radius:8px;background:#16233A;color:var(--ink);border:1px solid #2A3B5A;}
+  .rr-dlg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:60;padding:16px;}
+  .rr-dlg.show{display:flex;}
+  .rr-dlg .box{width:min(560px,100%);background:#16233A;border:2px solid var(--gold);border-radius:18px;padding:22px;text-align:center;}
+  .rr-dlg h3{margin:0 0 8px;font-size:22px;} .rr-dlg p{color:#9FB0C8;margin:0 0 18px;white-space:pre-line;line-height:1.6;}
+  .rr-dlg .row{display:flex;gap:12px;flex-wrap:wrap;} .rr-dlg .row button{flex:1;padding:16px;font-size:18px;font-weight:800;min-width:40%;}
+  .rr-dlg .ok{background:var(--gold) !important;color:#1A1A1A !important;border-color:var(--gold) !important;}
+  .rr-dlg .sdrow{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 0 18px;}
+  .rr-dlg .sdrow b{font-size:40px;color:var(--gold);min-width:3.2em;font-variant-numeric:tabular-nums;}
+  .rr-dlg .sdrow button{width:64px;height:56px;font-size:28px;font-weight:900;}
+  .rr-ver{text-align:right;font-size:11px;color:#6F819C;}
+  @media (orientation:landscape){
+    .rr-body{flex-direction:row;}
+    .rr-colL{flex:1.05;} .rr-colR{flex:1;}
+    .rr-t{font-size:92px;}
+  }
 </style>
 </head>
 <body>
@@ -685,6 +812,11 @@
           <span class="mode-card-go">このモードで始める →</span>
         </button>
       </div>
+      <button class="remote-entry" id="mode-remote-btn">
+        <span class="re-ic">📱</span>
+        <span class="re-tx"><b>別の端末のタイマーを操作する</b><small>PCなどで動いているタイマーを、この端末から操作します(ネット接続が必要)</small></span>
+        <span class="re-go">→</span>
+      </button>
       <div class="mode-tools">
         <button class="st-open-btn" id="st-open-btn" type="button">🔊 サウンドテスト <small>会場で音の聞こえ方を確認</small></button>
         <button class="st-open-btn" id="cl-open-btn" type="button">📝 アップデート履歴 <span class="ver-tag" id="cl-ver-tag"></span></button>
@@ -873,7 +1005,7 @@
           <circle cx="12" cy="12" r="9" fill="none" stroke="#3E86C4" stroke-width="3"/>
           <circle cx="22" cy="22" r="9" fill="none" stroke="#C4553E" stroke-width="3"/>
         </svg>
-        <span class="brand-text">Dodgeball Timer</span>
+        <span class="brand-text">Dodgeball Timer</span><button class="rc-chip" id="rc-chip"><i></i>📱 iPad待機中</button>
       </div>
       <button class="cc-btn" id="court-change-btn" title="タイマー停止中に左右のチームを入れ替えます">⇄ コートチェンジ</button>
       <div class="half-pill" id="half-label">前半</div>
@@ -881,6 +1013,7 @@
       <div class="menu-wrap">
         <button class="icon-btn" id="menu-btn" title="メニュー">☰</button>
         <div class="menu-dropdown" id="menu-dropdown">
+          <button class="menu-item" id="remote-open-btn">📱 iPadから操作する</button>
           <button class="menu-item" id="history-open-btn">セット履歴を見る(編集可)</button>
           <button class="menu-item" id="set-reset-btn" disabled>↺ セットタイマーをやり直す</button>
           <button class="menu-item" id="game-reset-btn" disabled>↺ ゲームタイマーをやり直す</button>
@@ -1100,6 +1233,115 @@
   </section>
 
 <!-- タイブレーク確認(同点で試合終了したとき) -->
+
+<!-- v4.14: 別の端末から操作する側の画面 -->
+<section id="rc-screen" class="screen">
+  <div class="rr">
+    <div class="rr-join" id="rr-join">
+      <h2>📱 別の端末のタイマーを操作</h2>
+      <p>タイマーのPCで ☰ メニュー →「iPadから操作する」を開き、<br>表示されたQRコードを読み取るか、番号を入力してください</p>
+      <input id="rr-code" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0000" autocomplete="off">
+      <button class="go" id="rr-join-btn">接続する</button>
+      <div class="rr-err" id="rr-err"></div>
+      <button class="back-link" id="rr-back-btn">← モード選択に戻る</button>
+    </div>
+    <div class="rr-join" id="rr-waiting" style="display:none">
+      <h2>📱 PCの許可を待っています</h2>
+      <div class="big" id="rr-wait-code"></div>
+      <div class="rr-wait"><span class="rr-dot amber"></span><span id="rr-wait-msg">PCで「許可する」を押してもらってください</span></div>
+      <p>許可されると、自動で操作画面に切り替わります</p>
+      <button id="rr-cancel-btn" style="padding:12px 30px;font-size:18px">キャンセル</button>
+    </div>
+    <div id="rr-panel" style="display:none;flex:1;flex-direction:column;gap:12px;min-height:0">
+      <div class="rr-top">
+        <span>ROOM <b id="rr-room"></b></span>
+        <span style="display:flex;align-items:center;gap:6px"><span class="rr-dot" id="rr-host-dot"></span><span id="rr-host-txt">PCと接続中</span></span>
+        <span class="grow"></span>
+        <button id="rr-cc">⇄ コートチェンジ</button>
+        <button class="menu" id="rr-menu-btn">☰</button>
+      </div>
+      <div class="rr-banner" id="rr-banner"></div>
+      <div class="rr-idle" id="rr-idle" style="display:none">PCで試合(クロスドッジボールモード)が<br>始まるのを待っています</div>
+      <div class="rr-body" id="rr-body">
+        <div class="rr-col rr-colL">
+          <div class="rr-mirror">
+            <div class="rr-team" id="rr-tl"><div class="nm"></div><div class="sc"></div><div class="bar"></div></div>
+            <div class="rr-mid"><div class="rr-g" id="rr-g"></div><div class="rr-lab" id="rr-lab"></div>
+              <div class="rr-t" id="rr-t"></div><div class="rr-st" id="rr-st"></div></div>
+            <div class="rr-team" id="rr-tr"><div class="nm"></div><div class="sc"></div><div class="bar"></div></div>
+          </div>
+          <button class="rr-main" id="rr-main"></button>
+          <button class="rr-gpause" id="rr-gpause"></button>
+          <div id="rr-arrow-box">
+            <div class="rr-sec" style="margin-bottom:8px">セットタイマーの調整</div>
+            <div class="rr-arrows">
+              <button data-g="m" data-delta="60000">▲ 1分</button><button data-g="t" data-delta="10000">▲ 10秒</button><button data-g="o" data-delta="1000">▲ 1秒</button>
+              <button data-g="m" data-delta="-60000">▼ 1分</button><button data-g="t" data-delta="-10000">▼ 10秒</button><button data-g="o" data-delta="-1000">▼ 1秒</button>
+            </div>
+          </div>
+          <div id="rr-adj-box">
+            <div class="rr-sec" style="margin-bottom:8px">時間の調整</div>
+            <div class="rr-adj">
+              <span id="rr-adj-s-l">セット</span><button id="rr-sm">−30秒</button><button id="rr-sp">＋30秒</button>
+              <span id="rr-adj-g-l">全体</span><button id="rr-gm">−30秒</button><button id="rr-gp">＋30秒</button>
+            </div>
+          </div>
+        </div>
+        <div class="rr-col rr-colR">
+          <div class="rr-sec">判定</div>
+          <div class="rr-judge">
+            <div class="rr-jt" id="rr-jl"><button class="win"></button><button class="perfect"></button></div>
+            <div class="rr-jt" id="rr-jr"><button class="win"></button><button class="perfect"></button></div>
+            <button class="rr-draw" id="rr-draw">DRAW</button>
+          </div>
+          <div class="rr-sub2"><button id="rr-hist-btn">📋 セット履歴</button><button class="endhalf" id="rr-endhalf"></button></div>
+          <div class="rr-ver">Dodgeball Timer v4.14</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="rr-sheet" id="rr-menu">
+    <div class="box">
+      <h3>メニュー</h3>
+      <button id="rr-m-hist">📋 セット履歴を見る・修正</button>
+      <button id="rr-m-setreset">↺ セットタイマーをやり直す</button>
+      <button id="rr-m-gamereset">↺ ゲームタイマーをやり直す</button>
+      <button id="rr-m-reset">試合をリセット</button>
+      <button class="danger" id="rr-m-end">試合終了(設定画面に戻る)</button>
+      <button class="danger" id="rr-m-leave">この端末の接続を切る</button>
+      <button id="rr-m-close" style="text-align:center">閉じる</button>
+    </div>
+  </div>
+  <div class="rr-sheet" id="rr-hist">
+    <div class="box">
+      <h3>セット履歴</h3>
+      <div class="rr-hist" id="rr-hist-list"></div>
+      <button id="rr-hist-close" style="text-align:center">閉じる</button>
+    </div>
+  </div>
+  <div class="rr-dlg" id="rr-dlg"><div class="box" id="rr-dlg-box"></div></div>
+</section>
+
+<!-- v4.14: PC側 iPad連携の画面 -->
+<div class="overlay" id="rc-overlay">
+  <div class="overlay-card">
+    <div class="rc-host">
+      <div id="rc-qr"></div>
+      <div class="rc-host-main">
+        <h2>📱 iPadから操作する</h2>
+        <p>副審のiPadなどでQRコードを読み取るか、<br>トップ画面の「別の端末のタイマーを操作する」でこの番号を入力してください</p>
+        <div class="rc-code" id="rc-code">----</div>
+        <div class="rc-msg" id="rc-msg">準備しています…</div>
+        <div class="rc-list" id="rc-list"></div>
+      </div>
+    </div>
+    <div class="overlay-actions">
+      <button class="ctrl-btn" id="rc-stop-btn">iPad連携を終了</button>
+      <button class="ctrl-btn gold" id="rc-close-btn">閉じる</button>
+    </div>
+  </div>
+</div>
+
 <div class="overlay" id="sd-overlay">
   <div class="overlay-card sd-card">
     <div class="sd-tag">TIE BREAK</div>
@@ -1180,6 +1422,15 @@
   </div>
 </div>
 <script type="text/plain" id="changelog-src"># 変更履歴 (クロスドッジボール タイマー)
+
+## v4.14 (2026-12-16)
+- 【新機能】iPad連携(クロスドッジボールモード): モニターにつないだPCのタイマーを、iPadなど別の端末から操作できるようにした
+  - PC: ☰メニュー「📱 iPadから操作する」でQRコードと4桁の番号を表示。端末からの接続は、PCで「許可する」を押したものだけ操作できる
+  - 操作する端末: QRコードを読み取るか、トップ画面の「別の端末のタイマーを操作する」で番号を入力。縦・横どちらでも使える
+  - 操作画面: モニターと同じ表示(全体タイマー・セットタイマー・スコア)と、READY/START/一時停止、WIN/PERFECT/DRAW(確認つき)、時間調整、▲▼、コートチェンジ、前半終了、メニュー(セット履歴の修正・やり直し・リセット・試合終了)
+  - PCのボタンはそのまま使える。PCとiPadのどちらで押しても同じように動く(試合の計算はすべてPC側)
+  - 通信はこの機能を使ったときだけ行う。普段はこれまで通りネットなしで動く
+- 【表示変更】トップ画面に「別の端末のタイマーを操作する」を追加
 
 ## v4.13 (2026-11-26)
 - 【表示変更】両モード: タイマー下のボタン(READY/START・一時停止・DRAWなど)の高さを低くし、その分セットタイマー・タイマーの数字を大きく
@@ -3049,6 +3300,507 @@
     }
     dShowTime(d.remaining);
   }, 25);
+
+
+  // =====================================================================
+  // v4.14: 別の端末から操作(iPad連携) — クロスドッジボールモード
+  //   PC(ホスト)が試合の計算をすべて行い、画面の状態を配信する。
+  //   操作する端末は「どのボタンを押したか」だけを送り、PCが自分のボタンを押したのと同じ処理をする。
+  //   通信(Firebase)はこの機能を使ったときだけ読み込む(普段はオフラインで動く)。
+  // =====================================================================
+  const RC_FB_BASE = window.__RC_FB_BASE || "https://www.gstatic.com/firebasejs/10.12.2/";
+  const RC_QR_SRC  = window.__RC_QR_SRC  || "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+  const RC_CONFIG = {
+    apiKey: "AIzaSyAIi4qlxxXhKSOPcymPO06wkgOj7GTcrYI",
+    authDomain: "dodgeball-timer-9a371.firebaseapp.com",
+    databaseURL: "https://dodgeball-timer-9a371-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "dodgeball-timer-9a371",
+    storageBucket: "dodgeball-timer-9a371.firebasestorage.app",
+    messagingSenderId: "311562914060",
+    appId: "1:311562914060:web:4817ec061d44550fb76129"
+  };
+  const RC_ROOM_TTL = 12*3600*1000;
+  const $id = id => document.getElementById(id);
+  let fb = null, fbLoading = null;
+
+  function fbLoad(){
+    if(fb) return Promise.resolve(fb);
+    if(fbLoading) return fbLoading;
+    fbLoading = (async ()=>{
+      const [appM, authM, dbM] = await Promise.all([
+        import(RC_FB_BASE+"firebase-app.js"), import(RC_FB_BASE+"firebase-auth.js"), import(RC_FB_BASE+"firebase-database.js")
+      ]);
+      const app = appM.initializeApp(RC_CONFIG);
+      const auth = authM.getAuth(app);
+      const db = dbM.getDatabase(app);
+      const cred = await authM.signInAnonymously(auth);
+      const o = { m: dbM, db, uid: cred.user.uid, offset: 0, connected: false };
+      dbM.onValue(dbM.ref(db, ".info/serverTimeOffset"), s=>{ o.offset = s.val() || 0; });
+      dbM.onValue(dbM.ref(db, ".info/connected"), s=>{ o.connected = !!s.val(); rcNetChanged(); });
+      fb = o; return o;
+    })();
+    fbLoading.catch(()=>{ fbLoading = null; });
+    return fbLoading;
+  }
+  const R = p => fb.m.ref(fb.db, p);
+  const srvNow = () => Date.now() + (fb ? fb.offset : 0);
+  function loadQR(){
+    if(window.QRCode) return Promise.resolve();
+    return new Promise((ok,ng)=>{ const s=document.createElement("script"); s.src=RC_QR_SRC; s.onload=ok; s.onerror=ng; document.head.appendChild(s); });
+  }
+  function rcNetChanged(){ rcHostRender(); rrRenderStatus(); }
+  function devLabel(){
+    const ua = navigator.userAgent;
+    if(/iPad/.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document)) return "iPad";
+    if(/iPhone/.test(ua)) return "iPhone";
+    if(/Android/.test(ua)) return /Mobile/.test(ua) ? "Androidスマホ" : "Androidタブレット";
+    return "PC";
+  }
+  function crossMainActive(){ return $id("main-screen").classList.contains("active"); }
+
+  // ---------------- PC(ホスト)側 ----------------
+  const rc = { on:false, room:null, requests:{}, allowed:{}, present:{}, hostUnsubs:[], lastView:"", lastSent:0, timer:null, err:"" };
+
+  function rcHostRender(){
+    if(!$id("rc-overlay")) return;
+    $id("rc-code").textContent = rc.room || "----";
+    const msg = $id("rc-msg");
+    msg.classList.toggle("err", !!rc.err);
+    if(rc.err) msg.textContent = rc.err;
+    else if(!rc.on) msg.textContent = "準備しています…";
+    else if(fb && !fb.connected) msg.textContent = "ネットとの接続が切れています(このPCのタイマーはそのまま使えます)";
+    else if(Object.keys(rc.requests).some(u=>rc.allowed[u]===undefined)) msg.textContent = "接続の申請があります。操作を許可する端末の「許可する」を押してください";
+    else msg.textContent = Object.keys(rc.allowed).some(u=>rc.allowed[u]===true && rc.present[u]) ? "接続中の端末から操作できます" : "端末の接続を待っています…";
+    const list = $id("rc-list"); list.innerHTML = "";
+    Object.keys(rc.requests).forEach(uid=>{
+      const rq = rc.requests[uid] || {}; const st = rc.allowed[uid];
+      if(st===false) return;
+      const row = document.createElement("div"); row.className = "rc-dev" + (st===undefined ? " ask" : "");
+      const dot = document.createElement("span"); dot.className = "dot" + (rc.present[uid] ? " on" : "");
+      const nm = document.createElement("span"); nm.className = "nm";
+      nm.textContent = (rq.dev || "端末") + (st===true ? (rc.present[uid] ? " — 接続中" : " — 切断中") : " から接続の申請");
+      row.append(dot, nm);
+      if(st===undefined){
+        const no = document.createElement("button"); no.textContent = "拒否"; no.onclick = ()=>fb.m.set(R(`rooms/${rc.room}/allowed/${uid}`), false);
+        const ok = document.createElement("button"); ok.textContent = "許可する"; ok.className = "ok"; ok.onclick = ()=>fb.m.set(R(`rooms/${rc.room}/allowed/${uid}`), true);
+        row.append(no, ok);
+      } else {
+        const cut = document.createElement("button"); cut.textContent = "切断"; cut.onclick = ()=>fb.m.set(R(`rooms/${rc.room}/allowed/${uid}`), false);
+        row.append(cut);
+      }
+      list.appendChild(row);
+    });
+    // 左上の表示
+    const chip = $id("rc-chip");
+    const n = Object.keys(rc.allowed).filter(u=>rc.allowed[u]===true && rc.present[u]).length;
+    const asking = Object.keys(rc.requests).some(u=>rc.allowed[u]===undefined);
+    chip.classList.toggle("show", rc.on);
+    chip.classList.toggle("wait", rc.on && (n===0 || asking));
+    chip.innerHTML = "<i></i>" + (asking ? "📱 接続の申請があります" : (n ? `📱 iPad接続中${n>1?"("+n+"台)":""}` : "📱 iPad待機中"));
+  }
+
+  async function rcHostOpen(){
+    closeMenu();
+    $id("rc-overlay").classList.add("active");
+    rc.err = ""; rcHostRender();
+    try{ await fbLoad(); }
+    catch(e){ rc.err = "ネットに接続できないため使えません。ネット接続を確認してください。(このPCのタイマーは今まで通り使えます)"; rcHostRender(); return; }
+    try{ if(!rc.on) await rcHostStart(); }
+    catch(e){ rc.err = "接続の準備に失敗しました (" + (e.code||e.message||e) + ")"; rcHostRender(); return; }
+    rcHostRender();
+    try{
+      await loadQR();
+      const box = $id("rc-qr"); box.innerHTML = "";
+      const url = location.origin + location.pathname + "?room=" + rc.room;
+      new QRCode(box, { text:url, width:300, height:300, correctLevel: QRCode.CorrectLevel.M });
+    }catch(e){ $id("rc-qr").innerHTML = '<span style="color:#333;font-size:16px;line-height:1.5;padding:10px">QRコードを表示できません。<br>番号を入力してください</span>'; }
+  }
+
+  async function rcHostStart(){
+    const m = fb.m;
+    let code = null;
+    try{ code = localStorage.getItem("rcRoom"); }catch(e){}
+    if(code){
+      const meta = (await m.get(R(`rooms/${code}/meta`))).val();
+      if(!(meta && meta.host===fb.uid && srvNow()-(meta.createdAt||0) < RC_ROOM_TTL)) code = null;
+    }
+    if(!code){
+      for(let i=0;i<30 && !code;i++){
+        const c = String(Math.floor(Math.random()*10000)).padStart(4,"0");
+        const meta = (await m.get(R(`rooms/${c}/meta`))).val();
+        if(!meta || srvNow()-(meta.createdAt||0) > RC_ROOM_TTL) code = c;
+      }
+      if(!code) throw new Error("空いている番号が見つかりません");
+      await m.set(R(`rooms/${code}`), { meta:{ host: fb.uid, createdAt: m.serverTimestamp() } });
+      try{ localStorage.setItem("rcRoom", code); }catch(e){}
+    }
+    rc.room = code; rc.on = true;
+    const hp = R(`rooms/${code}/presence/host`);
+    await m.set(hp, true); m.onDisconnect(hp).remove();
+    rc.hostUnsubs.push(m.onValue(R(`rooms/${code}/requests`), s=>{
+      const before = Object.keys(rc.requests).filter(u=>rc.allowed[u]===undefined).length;
+      rc.requests = s.val() || {};
+      const after = Object.keys(rc.requests).filter(u=>rc.allowed[u]===undefined).length;
+      if(after > before) $id("rc-overlay").classList.add("active");   // 申請が来たら画面を出す
+      rcHostRender();
+    }));
+    rc.hostUnsubs.push(m.onValue(R(`rooms/${code}/allowed`), s=>{ rc.allowed = s.val() || {}; rcHostRender(); }));
+    rc.hostUnsubs.push(m.onValue(R(`rooms/${code}/presence/ctl`), s=>{ rc.present = s.val() || {}; rcHostRender(); }));
+    rc.hostUnsubs.push(m.onChildAdded(R(`rooms/${code}/cmds`), snap=>{
+      const c = snap.val() || {};
+      m.remove(snap.ref);
+      if(rc.allowed[c.uid] !== true) return;
+      if(c.at && srvNow() - c.at > 15000) return;      // 古い操作は無視
+      try{ rcExec(c); }catch(e){ console.warn(e); }
+    }));
+    rc.lastView = "";
+    rc.timer = setInterval(rcPublish, 120);
+  }
+
+  async function rcHostStop(){
+    if(!rc.on){ $id("rc-overlay").classList.remove("active"); return; }
+    clearInterval(rc.timer);
+    rc.hostUnsubs.forEach(u=>{ try{ u(); }catch(e){} }); rc.hostUnsubs = [];
+    try{ await fb.m.remove(R(`rooms/${rc.room}`)); }catch(e){}
+    try{ localStorage.removeItem("rcRoom"); }catch(e){}
+    Object.assign(rc, { on:false, room:null, requests:{}, allowed:{}, present:{}, lastView:"" });
+    $id("rc-overlay").classList.remove("active");
+    $id("rc-qr").innerHTML = "";
+    rcHostRender();
+  }
+
+  function btnView(id){
+    const e = $id(id); if(!e) return null;
+    const cs = getComputedStyle(e);
+    const visible = e.offsetParent !== null && cs.visibility !== "hidden" && cs.display !== "none";
+    return { t: e.textContent.trim(), d: !!e.disabled, v: visible, c: e.className };
+  }
+  function rcBuildView(){
+    const on = crossMainActive();
+    if(!on) return { on:false };
+    const sd = $id("set-time-display");
+    const dec = sd.querySelector(".dec");
+    let tMain = sd.textContent; if(dec) tMain = tMain.slice(0, tMain.length - dec.textContent.length);
+    const gcd = $id("game-clock-display");
+    const conf = $id("confirm-overlay").classList.contains("active");
+    const sdo = $id("sd-overlay").classList.contains("active");
+    const types = state.perfectRuleEnabled ? ["PERFECT_A","WIN_A","DRAW","WIN_B","PERFECT_B"] : ["WIN_A","DRAW","WIN_B"];
+    return {
+      on:true,
+      sw: $id("board").classList.contains("swapped"),
+      a: { n: $id("team-a-name-display").textContent, s: $id("score-a").textContent },
+      b: { n: $id("team-b-name-display").textContent, s: $id("score-b").textContent },
+      g: { t: gcd.textContent, v: gcd.offsetParent !== null && gcd.textContent.trim()!=="", sd: gcd.classList.contains("sd-text") },
+      lab: $id("set-label").textContent, labCls: $id("set-label").className,
+      t: tMain, dec: dec ? dec.textContent : "", tv: sd.offsetParent !== null && getComputedStyle(sd).display!=="none",
+      danger: sd.classList.contains("danger"),
+      death: $id("death-inf").offsetParent !== null ? $id("death-elapsed").textContent : "",
+      paused: $id("pause-veil").classList.contains("active"),
+      half: $id("half-label").textContent, twoHalves: !!state.twoHalves, noClock: gcd.classList.contains("set-count"),
+      b2: {
+        start: btnView("start-set-btn"), draw: btnView("draw-btn"),
+        aw: btnView("btn-a-win"), bw: btnView("btn-b-win"), ap: btnView("btn-a-perfect"), bp: btnView("btn-b-perfect"),
+        endhalf: btnView("end-half-btn"), sm: btnView("set-minus"), sp: btnView("set-plus"),
+        gm: btnView("game-minus"), gp: btnView("game-plus"), cc: btnView("court-change-btn"), pause: btnView("pause-btn"),
+        setreset: btnView("set-reset-btn"), gamereset: btnView("game-reset-btn")
+      },
+      arrows: $id("c-arrows").offsetParent !== null && getComputedStyle($id("c-arrows")).display!=="none" && getComputedStyle($id("c-arrows")).visibility!=="hidden",
+      dlg: conf ? { k:"c", ti: $id("overlay-title").textContent, tx: $id("overlay-text").textContent, ok: $id("overlay-ok").textContent, ca: $id("overlay-cancel").textContent }
+         : sdo ? { k:"sd", sc: $id("sd-score").textContent, tm: $id("sd-time").textContent, no: $id("sd-no").textContent, yes: $id("sd-yes").textContent }
+         : null,
+      hist: state.history.map(h=>{
+        const special = h.phase==="sudden" ? "タイブレーク" : (h.phase==="death" ? "サドンデス" : "");
+        const halfTxt = (state.twoHalves && !special) ? (h.half===1?"前半 ":"後半 ") : "";
+        return { l: halfTxt + (special || (h.isFinal ? "最終セット" : ("第"+h.setNumber+"セット"))), v: h.resultType, e: h.elapsed || "" };
+      }),
+      types: types.map(t=>({ v:t, l: resultLabel(t) }))
+    };
+  }
+  function rcPublish(){
+    if(!rc.on || !fb) return;
+    let v; try{ v = rcBuildView(); }catch(e){ return; }
+    const s = JSON.stringify(v);
+    const now = Date.now();
+    if(s === rc.lastView || now - rc.lastSent < 150) return;
+    rc.lastView = s; rc.lastSent = now;
+    fb.m.set(R(`rooms/${rc.room}/view`), v).catch(()=>{ rc.lastView = ""; });
+  }
+
+  // 操作する端末から届いた操作を、このPCのボタンを押したのと同じように実行する
+  const RC_CLICKABLE = ["start-set-btn","draw-btn","btn-a-win","btn-b-win","btn-a-perfect","btn-b-perfect","end-half-btn",
+    "set-minus","set-plus","game-minus","game-plus","court-change-btn","pause-btn","overlay-ok","overlay-cancel",
+    "sd-minus","sd-plus","sd-no","sd-yes","set-reset-btn","game-reset-btn","reset-btn","end-match-btn"];
+  function rcExec(c){
+    if(!crossMainActive()) return;
+    if(c.k === "click" && RC_CLICKABLE.includes(c.id)){
+      const e = $id(c.id);
+      if(e && !e.disabled) e.click();
+    } else if(c.k === "arrow"){
+      const e = document.querySelector(`#c-arrows .d-arrow[data-g="${String(c.g).replace(/[^mto]/g,"")}"][data-delta="${Number(c.d)||0}"]`);
+      if(e && !e.disabled) e.click();
+    } else if(c.k === "hist"){
+      const i = Number(c.i);
+      const okTypes = ["PERFECT_A","WIN_A","DRAW","WIN_B","PERFECT_B"];
+      if(state.history[i] && okTypes.includes(c.v)){
+        state.history[i].resultType = c.v;
+        recomputeScores();
+        if($id("history-overlay").classList.contains("active")) renderHistory();
+      }
+    }
+  }
+
+  // ---------------- 操作する端末側 ----------------
+  const rr = { room:null, view:null, allowed:null, hostOn:true, unsubs:[], joined:false, wake:null, pendingConfirm:null };
+
+  function rrShowStep(step){
+    $id("rr-join").style.display = step==="join" ? "flex" : "none";
+    $id("rr-waiting").style.display = step==="wait" ? "flex" : "none";
+    $id("rr-panel").style.display = step==="panel" ? "flex" : "none";
+  }
+  function rrOpen(code){
+    document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+    $id("rc-screen").classList.add("active");
+    rrShowStep("join");
+    $id("rr-err").textContent = "";
+    if(code){ $id("rr-code").value = code; rrJoin(code); }
+    else setTimeout(()=>{ try{ $id("rr-code").focus(); }catch(e){} }, 50);
+  }
+  async function rrJoin(code){
+    code = String(code||"").trim();
+    $id("rr-err").textContent = "";
+    if(!/^\d{4}$/.test(code)){ $id("rr-err").textContent = "4桁の番号を入力してください"; return; }
+    $id("rr-join-btn").disabled = true; $id("rr-join-btn").textContent = "接続中…";
+    try{
+      await fbLoad();
+      const meta = (await fb.m.get(R(`rooms/${code}/meta`))).val();
+      if(!meta){ throw { msg:"その番号のタイマーが見つかりません。PCに表示されている番号を確認してください" }; }
+      rr.room = code;
+      const m = fb.m;
+      await m.set(R(`rooms/${code}/requests/${fb.uid}`), { at: m.serverTimestamp(), dev: devLabel() });
+      const pr = R(`rooms/${code}/presence/ctl/${fb.uid}`);
+      await m.set(pr, true); m.onDisconnect(pr).remove();
+      $id("rr-wait-code").textContent = code; $id("rr-room").textContent = code;
+      rrShowStep("wait");
+      rr.unsubs.push(m.onValue(R(`rooms/${code}/allowed/${fb.uid}`), s=>{
+        rr.allowed = s.val();
+        if(rr.allowed === true){ rrShowStep("panel"); rrKeepAwake(); rrRender(); }
+        else if(rr.allowed === false){
+          if(rr.joined){ rrLeave("PCで接続が切られました"); }
+          else { rrShowStep("wait"); $id("rr-wait-msg").textContent = "PCで接続が拒否されました"; }
+        }
+        if(rr.allowed === true) rr.joined = true;
+      }));
+      rr.unsubs.push(m.onValue(R(`rooms/${code}/view`), s=>{ rr.view = s.val(); rrRender(); }));
+      rr.unsubs.push(m.onValue(R(`rooms/${code}/presence/host`), s=>{ rr.hostOn = !!s.val(); rrRenderStatus(); }));
+      rr.unsubs.push(m.onValue(R(`rooms/${code}/meta`), s=>{ if(!s.exists() && rr.room) rrLeave("PC側でiPad連携が終了しました"); }));
+      try{ history.replaceState(null, "", location.pathname); }catch(e){}
+    }catch(e){
+      $id("rr-err").textContent = e.msg || ("接続できませんでした。ネット接続を確認してください" + (e.code ? " ("+e.code+")" : ""));
+    }finally{
+      $id("rr-join-btn").disabled = false; $id("rr-join-btn").textContent = "接続する";
+    }
+  }
+  function rrLeave(msg){
+    rr.unsubs.forEach(u=>{ try{ u(); }catch(e){} }); rr.unsubs = [];
+    if(fb && rr.room){
+      try{ fb.m.remove(R(`rooms/${rr.room}/presence/ctl/${fb.uid}`)); }catch(e){}
+      try{ fb.m.remove(R(`rooms/${rr.room}/requests/${fb.uid}`)); }catch(e){}
+    }
+    Object.assign(rr, { room:null, view:null, allowed:null, joined:false });
+    try{ if(rr.wake){ rr.wake.release(); rr.wake = null; } }catch(e){}
+    document.querySelectorAll(".rr-sheet,.rr-dlg").forEach(e=>e.classList.remove("show"));
+    rrShowStep("join");
+    $id("rr-err").textContent = msg || "";
+  }
+  async function rrKeepAwake(){
+    try{ if("wakeLock" in navigator && !rr.wake) rr.wake = await navigator.wakeLock.request("screen"); }catch(e){}
+  }
+  document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible" && rr.joined){ rr.wake = null; rrKeepAwake(); } });
+
+  function rrSend(cmd){
+    if(!rr.room || !fb) return;
+    if(!fb.connected){ rrBanner("ネットとの接続が切れています。つながると操作できます"); }
+    fb.m.push(R(`rooms/${rr.room}/cmds`), Object.assign({ uid: fb.uid, at: fb.m.serverTimestamp() }, cmd))
+      .catch(e=>rrBanner("操作を送れませんでした (" + (e.code||"error") + ")"));
+  }
+  const rrClick = id => rrSend({ k:"click", id });
+  let bannerTimer = null;
+  function rrBanner(msg){ const b=$id("rr-banner"); b.textContent = msg; b.classList.add("show"); clearTimeout(bannerTimer); bannerTimer = setTimeout(rrRenderStatus, 4000); }
+  function rrRenderStatus(){
+    if(!$id("rr-host-dot")) return;
+    const net = !fb || fb.connected;
+    $id("rr-host-dot").className = "rr-dot" + ((net && rr.hostOn) ? "" : " off");
+    $id("rr-host-txt").textContent = !net ? "ネット切断中" : (rr.hostOn ? "PCと接続中" : "PCとの接続が切れています");
+    const b = $id("rr-banner");
+    if(!net){ b.textContent = "ネットとの接続が切れています。再接続を待っています…"; b.classList.add("show"); }
+    else if(!rr.hostOn){ b.textContent = "PCとの接続が切れています。PCの画面・ネット接続を確認してください"; b.classList.add("show"); }
+    else b.classList.remove("show");
+  }
+
+  function setBtn(el, bv, text){
+    if(!bv){ el.style.display = "none"; return; }
+    el.style.display = bv.v ? "" : "none";
+    el.disabled = bv.d;
+    if(text !== undefined) el.textContent = text;
+  }
+  function rrRender(){
+    const v = rr.view;
+    rrRenderStatus();
+    if(!v || !v.on){
+      $id("rr-idle").style.display = ""; $id("rr-body").style.display = "none";
+      $id("rr-cc").disabled = true;
+      rrRenderDialog(null); return;
+    }
+    $id("rr-idle").style.display = "none"; $id("rr-body").style.display = "";
+    const L = v.sw ? "b" : "a", Rt = v.sw ? "a" : "b";
+    const col = { a: "#3E86C4", b: "#C4553E" };
+    [["rr-tl",L],["rr-tr",Rt]].forEach(([id,k])=>{
+      const box = $id(id);
+      box.querySelector(".nm").textContent = v[k].n;
+      box.querySelector(".sc").textContent = v[k].s;
+      box.querySelector(".bar").style.background = col[k];
+    });
+    const g = $id("rr-g");
+    g.style.display = v.g.v ? "" : "none"; g.textContent = v.g.t; g.classList.toggle("small", !!v.g.sd);
+    const lab = $id("rr-lab"); lab.textContent = v.lab; lab.classList.toggle("red", /awaiting|final/.test(v.labCls||""));
+    const t = $id("rr-t");
+    if(v.death){ t.textContent = v.death; t.style.display = ""; }
+    else { t.style.display = v.tv ? "" : "none"; t.innerHTML = ""; t.append(document.createTextNode(v.t)); if(v.dec){ const s=document.createElement("span"); s.className="dec"; s.textContent=v.dec; t.append(s); } }
+    t.classList.toggle("red", !!v.danger);
+    $id("rr-st").textContent = v.paused ? "PAUSE" : "";
+    // メインボタン(PCのREADY/START/一時停止ボタンと同じもの)
+    const mb = $id("rr-main"), s = v.b2.start;
+    setBtn(mb, s, s ? s.t : "");
+    if(s){ mb.style.display = ""; mb.className = "rr-main " + (/pause-mode/.test(s.c) ? "amber" : /ready-mode/.test(s.c) ? "gold" : "green"); }
+    // セット間の全体タイマー一時停止(PCの右上ボタン)
+    const gp = $id("rr-gpause"), pv = v.b2.pause;
+    const showG = pv && pv.v && !/\bhide\b/.test(pv.c);
+    gp.style.display = showG ? "" : "none";
+    if(showG){ gp.disabled = pv.d; gp.textContent = "全体タイマー: " + pv.t; }
+    $id("rr-arrow-box").style.display = v.arrows ? "" : "none";
+    // 時間調整
+    const sOn = v.b2.sm && v.b2.sm.v, gOn = v.b2.gm && v.b2.gm.v;
+    $id("rr-adj-box").style.display = (sOn || gOn) ? "" : "none";
+    ["rr-adj-s-l","rr-sm","rr-sp"].forEach(id=>$id(id).style.display = sOn ? "" : "none");
+    ["rr-adj-g-l","rr-gm","rr-gp"].forEach(id=>$id(id).style.display = gOn ? "" : "none");
+    if(sOn){ $id("rr-sm").disabled = v.b2.sm.d; $id("rr-sp").disabled = v.b2.sp.d; }
+    if(gOn){ $id("rr-gm").disabled = v.b2.gm.d; $id("rr-gp").disabled = v.b2.gp.d; }
+    // 判定(コートチェンジに合わせて左右も入れ替える)
+    [["rr-jl",L],["rr-jr",Rt]].forEach(([id,k])=>{
+      const box = $id(id), w = box.querySelector(".win"), p = box.querySelector(".perfect");
+      const wv = v.b2[k+"w"], pv2 = v.b2[k+"p"];
+      w.dataset.team = k; p.dataset.team = k;
+      w.textContent = v[k].n + " WIN"; w.disabled = !wv || wv.d;
+      w.style.background = col[k]; w.style.borderColor = col[k];
+      p.style.display = (pv2 && pv2.v) ? "" : "none"; p.textContent = v[k].n + " PERFECT"; p.disabled = !pv2 || pv2.d;
+    });
+    const dr = $id("rr-draw"); dr.disabled = !v.b2.draw || v.b2.draw.d; dr.style.display = (v.b2.draw && v.b2.draw.v) ? "" : "none";
+    const eh = $id("rr-endhalf"); const ev = v.b2.endhalf;
+    eh.style.visibility = (ev && ev.v) ? "visible" : "hidden"; if(ev){ eh.textContent = ev.t; eh.disabled = ev.d; }
+    $id("rr-cc").disabled = !v.b2.cc || v.b2.cc.d;
+    $id("rr-m-setreset").disabled = !v.b2.setreset || v.b2.setreset.d;
+    $id("rr-m-gamereset").disabled = !v.b2.gamereset || v.b2.gamereset.d;
+    rrRenderDialog(v.dlg);
+    if($id("rr-hist").classList.contains("show")) rrRenderHist();
+  }
+  function rrRenderDialog(dlg){
+    const wrap = $id("rr-dlg"), box = $id("rr-dlg-box");
+    if(rr.pendingConfirm){ return; }          // この端末の確認(WINなど)を表示中
+    if(!dlg){ wrap.classList.remove("show"); box.innerHTML = ""; return; }
+    const key = JSON.stringify(dlg);
+    if(wrap.dataset.key === key && wrap.classList.contains("show")) return;
+    wrap.dataset.key = key; box.innerHTML = "";
+    const h = document.createElement("h3"); const p = document.createElement("p"); const row = document.createElement("div"); row.className = "row";
+    const mk = (txt, id, cls)=>{ const b=document.createElement("button"); b.textContent=txt; if(cls) b.className=cls; b.onclick=()=>rrClick(id); return b; };
+    if(dlg.k === "c"){
+      h.textContent = dlg.ti; p.textContent = dlg.tx;
+      row.append(mk(dlg.ca, "overlay-cancel"), mk(dlg.ok, "overlay-ok", "ok"));
+      box.append(h, p, row);
+    } else {
+      h.textContent = "同点です。タイブレークを行いますか？"; p.textContent = "スコア " + dlg.sc;
+      const sdr = document.createElement("div"); sdr.className = "sdrow";
+      const tm = document.createElement("b"); tm.textContent = dlg.tm;
+      sdr.append(mk("−","sd-minus"), tm, mk("＋","sd-plus"));
+      row.append(mk(dlg.no, "sd-no"), mk(dlg.yes, "sd-yes", "ok"));
+      box.append(h, p, sdr, row);
+    }
+    wrap.classList.add("show");
+  }
+  // WIN / PERFECT / DRAW は、この端末で確認してから送る
+  function rrConfirm(title, text, okLabel, onOk){
+    const wrap = $id("rr-dlg"), box = $id("rr-dlg-box");
+    rr.pendingConfirm = true; wrap.dataset.key = ""; box.innerHTML = "";
+    const h = document.createElement("h3"); h.textContent = title;
+    const p = document.createElement("p"); p.textContent = text;
+    const row = document.createElement("div"); row.className = "row";
+    const ca = document.createElement("button"); ca.textContent = "キャンセル";
+    const ok = document.createElement("button"); ok.textContent = okLabel; ok.className = "ok";
+    const close = ()=>{ rr.pendingConfirm = null; wrap.classList.remove("show"); rrRender(); };
+    ca.onclick = close; ok.onclick = ()=>{ onOk(); close(); };
+    row.append(ca, ok); box.append(h, p, row); wrap.classList.add("show");
+  }
+  function rrRenderHist(){
+    const v = rr.view, list = $id("rr-hist-list"); list.innerHTML = "";
+    const arr = x => Array.isArray(x) ? x : (x && typeof x==="object" ? Object.keys(x).sort((p,q)=>p-q).map(k=>x[k]) : []);
+    const hist = arr(v && v.hist), types = arr(v && v.types);
+    if(!hist.length){ list.innerHTML = '<div><span>まだセットが行われていません</span></div>'; return; }
+    hist.forEach((h,i)=>{
+      const row = document.createElement("div");
+      const l = document.createElement("span"); l.textContent = h.l;
+      const sel = document.createElement("select");
+      types.forEach(t=>{ const o=document.createElement("option"); o.value=t.v; o.textContent=t.l; if(t.v===h.v) o.selected=true; sel.appendChild(o); });
+      sel.onchange = ()=>rrSend({ k:"hist", i, v: sel.value });
+      const e = document.createElement("em"); e.textContent = h.e;
+      row.append(l, sel, e); list.appendChild(row);
+    });
+  }
+
+  // ---------------- ボタンの割り当て ----------------
+  $id("mode-remote-btn").addEventListener("click", ()=>rrOpen(""));
+  $id("rr-back-btn").addEventListener("click", ()=>{ $id("rc-screen").classList.remove("active"); $id("mode-screen").classList.add("active"); });
+  $id("rr-join-btn").addEventListener("click", ()=>rrJoin($id("rr-code").value));
+  $id("rr-code").addEventListener("keydown", e=>{ if(e.key==="Enter") rrJoin($id("rr-code").value); });
+  $id("rr-cancel-btn").addEventListener("click", ()=>rrLeave(""));
+  $id("rr-main").addEventListener("click", ()=>rrClick("start-set-btn"));
+  $id("rr-gpause").addEventListener("click", ()=>rrClick("pause-btn"));
+  $id("rr-sm").addEventListener("click", ()=>rrClick("set-minus"));
+  $id("rr-sp").addEventListener("click", ()=>rrClick("set-plus"));
+  $id("rr-gm").addEventListener("click", ()=>rrClick("game-minus"));
+  $id("rr-gp").addEventListener("click", ()=>rrClick("game-plus"));
+  $id("rr-cc").addEventListener("click", ()=>rrClick("court-change-btn"));
+  $id("rr-endhalf").addEventListener("click", ()=>rrClick("end-half-btn"));
+  document.querySelectorAll("#rr-arrow-box button").forEach(b=>b.addEventListener("click", ()=>rrSend({ k:"arrow", g:b.dataset.g, d:Number(b.dataset.delta) })));
+  document.querySelectorAll(".rr-jt .win, .rr-jt .perfect").forEach(b=>b.addEventListener("click", ()=>{
+    const k = b.dataset.team, v = rr.view; if(!v) return;
+    const perfect = b.classList.contains("perfect");
+    const name = v[k].n;
+    rrConfirm(`${name} の${perfect?"PERFECT":"勝ち"}で確定しますか？`, `このセットの結果を「${name} ${perfect?"PERFECT":"WIN"}」で記録します`, "確定",
+      ()=>rrClick(`btn-${k}-${perfect?"perfect":"win"}`));
+  }));
+  $id("rr-draw").addEventListener("click", ()=>rrConfirm("引き分けで確定しますか？", "このセットの結果を「DRAW」で記録します", "確定", ()=>rrClick("draw-btn")));
+  $id("rr-menu-btn").addEventListener("click", ()=>$id("rr-menu").classList.add("show"));
+  $id("rr-m-close").addEventListener("click", ()=>$id("rr-menu").classList.remove("show"));
+  $id("rr-menu").addEventListener("click", e=>{ if(e.target.id==="rr-menu") $id("rr-menu").classList.remove("show"); });
+  const openHist = ()=>{ $id("rr-menu").classList.remove("show"); rrRenderHist(); $id("rr-hist").classList.add("show"); };
+  $id("rr-m-hist").addEventListener("click", openHist);
+  $id("rr-hist-btn").addEventListener("click", openHist);
+  $id("rr-hist-close").addEventListener("click", ()=>$id("rr-hist").classList.remove("show"));
+  [["rr-m-setreset","set-reset-btn"],["rr-m-gamereset","game-reset-btn"],["rr-m-reset","reset-btn"],["rr-m-end","end-match-btn"]].forEach(([a,b])=>{
+    $id(a).addEventListener("click", ()=>{ $id("rr-menu").classList.remove("show"); rrClick(b); });
+  });
+  $id("rr-m-leave").addEventListener("click", ()=>{ $id("rr-menu").classList.remove("show"); rrLeave("接続を切りました"); });
+
+  // PC側
+  $id("remote-open-btn").addEventListener("click", ()=>rcHostOpen());
+  $id("rc-chip").addEventListener("click", ()=>rcHostOpen());
+  $id("rc-close-btn").addEventListener("click", ()=>$id("rc-overlay").classList.remove("active"));
+  $id("rc-stop-btn").addEventListener("click", ()=>{
+    if(!rc.on){ $id("rc-overlay").classList.remove("active"); return; }
+    showOverlay("iPad連携を終了しますか？", "接続中の端末からは操作できなくなります。このPCのタイマーはそのまま使えます。", ()=>rcHostStop(), "終了する");
+  });
+
+  // QRコードから開いたとき(?room=1234)は、そのまま操作画面へ
+  { const q = new URLSearchParams(location.search).get("room"); if(q && /^\d{4}$/.test(q)) rrOpen(q); }
 
 })();
 </script>
