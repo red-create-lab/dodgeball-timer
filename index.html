@@ -765,6 +765,7 @@
     .rr-t{font-size:min(24vw,30vh);}
     .rr-jt .win{padding:20px 6px;}
   }
+  #rc-screen button.rr-press{box-shadow:0 0 0 3px #fff inset;filter:brightness(1.25);}
   .rr-idle{margin:auto;text-align:center;color:#9FB0C8;font-size:20px;line-height:1.7;}
   .rr-sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;z-index:50;}
   .rr-sheet.show{display:flex;}
@@ -1299,7 +1300,7 @@
           <div class="rr-sub2"><button id="rr-hist-btn">📋 セット履歴</button><button class="endhalf" id="rr-endhalf"></button></div>
         </div>
       </div>
-      <div class="rr-ver">Dodgeball Timer v4.15</div>
+      <div class="rr-ver">Dodgeball Timer v4.16</div>
     </div>
   </div>
   <div class="rr-sheet" id="rr-menu">
@@ -1424,6 +1425,12 @@
   </div>
 </div>
 <script type="text/plain" id="changelog-src"># 変更履歴 (クロスドッジボール タイマー)
+
+## v4.16 (2026-12-16)
+- 【改善】iPad連携: iPadのカウントがメイン画面より遅れて変わる(ずれる)問題を改善
+  - カウント中は、PCから「何時に0になるか」だけを受け取り、iPadが自分の時計で数えるようにした。PCとiPadの数字が同じタイミングで変わり、残り10秒未満の小数表示も滑らかに動く
+  - PCは、ボタンが押された結果をすぐにiPadへ返すようにした(まとめて送る待ち時間をなくした)
+  - iPadでボタンを押した瞬間に、ボタンが光って押せたことが分かるようにした
 
 ## v4.15 (2026-12-16)
 - 【表示変更】iPad連携の操作画面: 時間を中央に大きく表示し、ボタンを必要最低限の大きさにした
@@ -3459,9 +3466,10 @@
       if(rc.allowed[c.uid] !== true) return;
       if(c.at && srvNow() - c.at > 15000) return;      // 古い操作は無視
       try{ rcExec(c); }catch(e){ console.warn(e); }
+      setTimeout(rcPublish, 30);   // 押された結果をすぐ返す
     }));
     rc.lastView = "";
-    rc.timer = setInterval(rcPublish, 120);
+    rc.timer = setInterval(rcPublish, 40);
   }
 
   async function rcHostStop(){
@@ -3492,16 +3500,24 @@
     const conf = $id("confirm-overlay").classList.contains("active");
     const sdo = $id("sd-overlay").classList.contains("active");
     const types = state.perfectRuleEnabled ? ["PERFECT_A","WIN_A","DRAW","WIN_B","PERFECT_B"] : ["WIN_A","DRAW","WIN_B"];
+    // カウント中は「何時に0になるか」(サーバー時刻)だけを送り、iPad側で自分の時計で数える(表示のずれ・カクつき防止)
+    const off = fb ? fb.offset : 0;
+    const clk = {
+      set:   (state.running && state.setEndAt) ? state.setEndAt + off : 0,
+      game:  (state.gameTicking && !gcd.classList.contains("sd-text") && !gcd.classList.contains("set-count")) ? state.gameEndAt + off : 0,
+      death: state.deathTicking ? state.deathStartAt + off - state.deathElapsedMs : 0
+    };
+    if(clk.set){ tMain = ""; }
     return {
-      on:true,
+      on:true, clk,
       sw: $id("board").classList.contains("swapped"),
       a: { n: $id("team-a-name-display").textContent, s: $id("score-a").textContent },
       b: { n: $id("team-b-name-display").textContent, s: $id("score-b").textContent },
-      g: { t: gcd.textContent, v: gcd.offsetParent !== null && gcd.textContent.trim()!=="", sd: gcd.classList.contains("sd-text") },
+      g: { t: clk.game ? "" : gcd.textContent, v: gcd.offsetParent !== null && gcd.textContent.trim()!=="", sd: gcd.classList.contains("sd-text") },
       lab: $id("set-label").textContent, labCls: $id("set-label").className,
-      t: tMain, dec: dec ? dec.textContent : "", tv: sd.offsetParent !== null && getComputedStyle(sd).display!=="none",
-      danger: sd.classList.contains("danger"),
-      death: $id("death-inf").offsetParent !== null ? $id("death-elapsed").textContent : "",
+      t: tMain, dec: (dec && !clk.set) ? dec.textContent : "", tv: sd.offsetParent !== null && getComputedStyle(sd).display!=="none",
+      danger: !clk.set && sd.classList.contains("danger"),
+      death: $id("death-inf").offsetParent !== null ? (clk.death ? "*" : $id("death-elapsed").textContent) : "",
       paused: $id("pause-veil").classList.contains("active"),
       half: $id("half-label").textContent, twoHalves: !!state.twoHalves, noClock: gcd.classList.contains("set-count"),
       b2: {
@@ -3528,7 +3544,7 @@
     let v; try{ v = rcBuildView(); }catch(e){ return; }
     const s = JSON.stringify(v);
     const now = Date.now();
-    if(s === rc.lastView || now - rc.lastSent < 150) return;
+    if(s === rc.lastView) return;
     rc.lastView = s; rc.lastSent = now;
     fb.m.set(R(`rooms/${rc.room}/view`), v).catch(()=>{ rc.lastView = ""; });
   }
@@ -3668,12 +3684,17 @@
       box.querySelector(".bar").style.background = col[k];
     });
     const g = $id("rr-g");
-    g.style.display = v.g.v ? "" : "none"; g.textContent = v.g.t; g.classList.toggle("small", !!v.g.sd);
+    g.style.display = v.g.v ? "" : "none"; if(!(v.clk && v.clk.game)) g.textContent = v.g.t; g.classList.toggle("small", !!v.g.sd);
     const lab = $id("rr-lab"); lab.textContent = v.lab; lab.classList.toggle("red", /awaiting|final/.test(v.labCls||""));
     const t = $id("rr-t");
-    if(v.death){ t.textContent = v.death; t.style.display = ""; }
-    else { t.style.display = v.tv ? "" : "none"; t.innerHTML = ""; t.append(document.createTextNode(v.t)); if(v.dec){ const s=document.createElement("span"); s.className="dec"; s.textContent=v.dec; t.append(s); } }
-    t.classList.toggle("red", !!v.danger);
+    const clk = v.clk || {};
+    if(v.death){ t.style.display = ""; if(!clk.death){ t.textContent = v.death; } }
+    else {
+      t.style.display = v.tv ? "" : "none";
+      if(!clk.set){ t.innerHTML = ""; t.append(document.createTextNode(v.t)); if(v.dec){ const s=document.createElement("span"); s.className="dec"; s.textContent=v.dec; t.append(s); } }
+    }
+    if(!clk.set) t.classList.toggle("red", !!v.danger);
+    rrTick();
     $id("rr-st").textContent = v.paused ? "PAUSE" : "";
     // メインボタン(PCのREADY/START/一時停止ボタンと同じもの)
     const mb = $id("rr-main"), s = v.b2.start;
@@ -3761,6 +3782,40 @@
       row.append(l, sel, e); list.appendChild(row);
     });
   }
+
+
+  // iPad側の時計: PCから受け取った「0になる時刻」から、自分で数える(PCと同じ表示ルール)
+  let rrLastT = "", rrLastG = "";
+  function rrTick(){
+    const v = rr.view; if(!v || !v.on || !v.clk || !fb) return;
+    const now = Date.now() + fb.offset, c = v.clk;
+    const t = $id("rr-t");
+    if(c.death && v.death){
+      const s = "+" + fmtUp(now - c.death);
+      if(s !== rrLastT){ t.textContent = s; rrLastT = s; }
+    } else if(c.set){
+      const ms = Math.max(c.set - now, 0);
+      const dp = decParts(ms);
+      const s = dp ? dp.sec + dp.dec : fmt(ms);
+      if(s !== rrLastT){
+        rrLastT = s;
+        if(dp){ t.innerHTML = ""; t.append(document.createTextNode(dp.sec)); const sp=document.createElement("span"); sp.className="dec"; sp.textContent=dp.dec; t.append(sp); }
+        else t.textContent = s;
+      }
+      t.classList.toggle("red", ms <= 10000);
+    } else rrLastT = "";
+    if(c.game){
+      const s = fmt(Math.max(c.game - now, 0));
+      if(s !== rrLastG){ $id("rr-g").textContent = s; rrLastG = s; }
+    } else rrLastG = "";
+  }
+  (function rrLoop(){ if(rr.joined && rr.view && rr.view.clk) rrTick(); requestAnimationFrame(rrLoop); })();
+  // 押した瞬間に反応を見せる
+  document.addEventListener("pointerdown", e=>{
+    const b = e.target.closest && e.target.closest("#rc-screen button");
+    if(!b || b.disabled) return;
+    b.classList.add("rr-press"); setTimeout(()=>b.classList.remove("rr-press"), 250);
+  }, true);
 
   // ---------------- ボタンの割り当て ----------------
   $id("mode-remote-btn").addEventListener("click", ()=>rrOpen(""));
